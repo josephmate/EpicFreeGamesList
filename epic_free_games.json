@@ -15825,5 +15825,39 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "e87a7fa33e704dedb97a9927f0750857"
+  },
+  {
+    "epicId": "",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/hidden-around-the-world-android-11f5f3",
+    "freeDate": "2026-12-04",
+    "gameTitle": "Hidden around the World",
+    "mappingSlug": "hidden-around-the-world-android-11f5f3",
+    "metacriticScore": 0,
+    "metacriticUrl": "",
+    "platform": "android",
+    "productSlug": "",
+    "sandboxId": "",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": ""
+  },
+  {
+    "epicId": "",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/hidden-around-the-world-ios-4d0b8c",
+    "freeDate": "2026-12-04",
+    "gameTitle": "Hidden around the World",
+    "mappingSlug": "hidden-around-the-world-ios-4d0b8c",
+    "metacriticScore": 0,
+    "metacriticUrl": "",
+    "platform": "ios",
+    "productSlug": "",
+    "sandboxId": "",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": ""
   }
 ]
