@@ -15808,5 +15808,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": ""
+  },
+  {
+    "epicId": "72bd05148adb4e2cacb8b2efaa4c0297",
+    "epicRating": 4.79,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/strange-antiquities-e37660",
+    "freeDate": "2026-12-03",
+    "gameTitle": "Strange Antiquities",
+    "mappingSlug": "strange-antiquities-e37660",
+    "metacriticScore": 81,
+    "metacriticUrl": "https://www.metacritic.com/game/strange-antiquities/",
+    "platform": "pc",
+    "productSlug": "",
+    "sandboxId": "ca2e8ee2cacc4b69abd275a50422b010",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "e87a7fa33e704dedb97a9927f0750857"
   }
 ]
