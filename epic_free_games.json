@@ -15859,5 +15859,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": ""
+  },
+  {
+    "epicId": "641526672f1141f68b0c0d2ae293e523",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/skull-and-bones--deluxe-edition",
+    "freeDate": "2026-12-10",
+    "gameTitle": "Skull and Bones Deluxe Edition",
+    "mappingSlug": "",
+    "metacriticScore": 0,
+    "metacriticUrl": "",
+    "platform": "pc",
+    "productSlug": "skull-and-bones--deluxe-edition",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame1-2026"
   }
 ]
