@@ -15876,5 +15876,39 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame1-2026"
+  },
+  {
+    "epicId": "",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/horn-android-5df7e3",
+    "freeDate": "2026-12-11",
+    "gameTitle": "Horn",
+    "mappingSlug": "horn-android-5df7e3",
+    "metacriticScore": 86,
+    "metacriticUrl": "https://www.metacritic.com/game/horn/",
+    "platform": "android",
+    "productSlug": "",
+    "sandboxId": "",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": ""
+  },
+  {
+    "epicId": "",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/horn-ios-30b5a4",
+    "freeDate": "2026-12-11",
+    "gameTitle": "Horn",
+    "mappingSlug": "horn-ios-30b5a4",
+    "metacriticScore": 86,
+    "metacriticUrl": "https://www.metacritic.com/game/horn/",
+    "platform": "ios",
+    "productSlug": "",
+    "sandboxId": "",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": ""
   }
 ]

@@ -30,12 +30,28 @@ func getGames(url string) (*PaginatedDiscoverModules, error) {
 
 func notFree(purchases []*Purchase) (bool) {
 	for _, purchase := range purchases {
-		if (purchase.Discount != nil && purchase.Discount.DiscountAmountDisplay != nil && *purchase.Discount.DiscountAmountDisplay == "-100%") {
+		if purchase == nil {
+			continue
+		}
+
+		if purchase.PurchaseType != nil && *purchase.PurchaseType == "Claim" {
+			return false
+		}
+
+		if purchase.Price != nil && purchase.Price.DecimalPrice != nil && *purchase.Price.DecimalPrice == 0 {
+			return false
+		}
+
+		if purchase.Discount != nil && purchase.Discount.DiscountAmountDisplay != nil && *purchase.Discount.DiscountAmountDisplay == "-100%" {
 			return false
 		}
 	}
 
 	return true
+}
+
+func isFreeGameModule(module *DiscoverModule) bool {
+	return module != nil && module.Type != nil && *module.Type == "freeGame"
 }
 
 func getFreeGames(url string, platform string) ([]FreeGameEntry, error) {
@@ -52,6 +68,10 @@ func getFreeGames(url string, platform string) ([]FreeGameEntry, error) {
 	
 	var freeGames = []FreeGameEntry{}
 	for _, game := range games.Data {
+		if !isFreeGameModule(game) {
+			continue
+		}
+
 		if (game.Offers == nil) {
 			continue
 		}
