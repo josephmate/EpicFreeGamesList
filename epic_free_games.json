@@ -15944,5 +15944,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": ""
+  },
+  {
+    "epicId": "b5d4165634b946f2a40e5162a7b6288f",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/my-time-at-sandrock",
+    "freeDate": "2026-12-17",
+    "gameTitle": "My Time at Sandrock",
+    "mappingSlug": "",
+    "metacriticScore": 80,
+    "metacriticUrl": "https://www.metacritic.com/game/my-time-at-sandrock/",
+    "platform": "pc",
+    "productSlug": "my-time-at-sandrock",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame2-2026"
   }
 ]
