@@ -15961,5 +15961,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame2-2026"
+  },
+  {
+    "epicId": "7b086ec5e2da42aa95a0197c4bea79e2",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/plateup-a99631",
+    "freeDate": "2026-12-18",
+    "gameTitle": "PlateUp!",
+    "mappingSlug": "",
+    "metacriticScore": 0,
+    "metacriticUrl": "",
+    "platform": "pc",
+    "productSlug": "plateup-a99631",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame3-2026"
   }
 ]
