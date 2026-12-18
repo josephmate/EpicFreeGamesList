@@ -15910,5 +15910,39 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": ""
+  },
+  {
+    "epicId": "",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/the-dark-meadow-android-a2569a",
+    "freeDate": "2026-12-18",
+    "gameTitle": "The Dark Meadow",
+    "mappingSlug": "the-dark-meadow-android-a2569a",
+    "metacriticScore": 79,
+    "metacriticUrl": "https://www.metacritic.com/game/the-dark-meadow/",
+    "platform": "android",
+    "productSlug": "",
+    "sandboxId": "",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": ""
+  },
+  {
+    "epicId": "",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/the-dark-meadow-ios-ec424d",
+    "freeDate": "2026-12-18",
+    "gameTitle": "The Dark Meadow",
+    "mappingSlug": "the-dark-meadow-ios-ec424d",
+    "metacriticScore": 79,
+    "metacriticUrl": "https://www.metacritic.com/game/the-dark-meadow/",
+    "platform": "ios",
+    "productSlug": "",
+    "sandboxId": "",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": ""
   }
 ]
