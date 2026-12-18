@@ -53,3 +53,49 @@ func TestIsFreeGameModule(t *testing.T) {
 		})
 	}
 }
+
+func TestDarkMeadowPayloadIsParsedAsFreeGame(t *testing.T) {
+	body := `{
+		"data": [{
+			"type": "freeGame",
+			"offers": [{
+				"offerId": "ee3b1ca0d44f45fb8bb4bd5474e13103",
+				"sandboxId": "83a179f69bab4e2c83b8fc9b09c23f07",
+				"content": {
+					"catalogItemId": "e224fa6a56c947368af9e52a19c11874",
+					"mapping": {"slug": "the-dark-meadow-android-a2569a"},
+					"title": "The Dark Meadow",
+					"purchase": [{
+						"decimalPrice": null,
+						"price": {"currencyCode": "USD", "decimalPrice": 0},
+						"purchasePayload": {
+							"offerId": "ee3b1ca0d44f45fb8bb4bd5474e13103",
+							"sandboxId": "83a179f69bab4e2c83b8fc9b09c23f07"
+						},
+						"purchaseType": "Claim"
+					}]
+				}
+			}]
+		}]
+	}`
+
+	modules, err := ParsePaginatedDiscoverModules(body)
+	if err != nil {
+		t.Fatalf("ParsePaginatedDiscoverModules() error = %v", err)
+	}
+	if len(modules.Data) != 1 {
+		t.Fatalf("parsed module count = %d, want 1", len(modules.Data))
+	}
+
+	module := modules.Data[0]
+	if !isFreeGameModule(module) {
+		t.Fatal("The Dark Meadow module was not recognized as a freeGame module")
+	}
+	offer := module.Offers[0]
+	if notFree(offer.Content.Purchase) {
+		t.Fatal("The Dark Meadow Claim purchase was not recognized as free")
+	}
+	if got := getSandboxID(offer); got != "83a179f69bab4e2c83b8fc9b09c23f07" {
+		t.Fatalf("getSandboxID() = %q, want %q", got, "83a179f69bab4e2c83b8fc9b09c23f07")
+	}
+}

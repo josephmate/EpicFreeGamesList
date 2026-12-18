@@ -28,7 +28,7 @@ func getGames(url string) (*PaginatedDiscoverModules, error) {
 	}
 }
 
-func notFree(purchases []*Purchase) (bool) {
+func notFree(purchases []*Purchase) bool {
 	for _, purchase := range purchases {
 		if purchase == nil {
 			continue
@@ -54,25 +54,42 @@ func isFreeGameModule(module *DiscoverModule) bool {
 	return module != nil && module.Type != nil && *module.Type == "freeGame"
 }
 
+func getSandboxID(offer *Offer) string {
+	if offer == nil {
+		return ""
+	}
+	if offer.SandboxID != nil && *offer.SandboxID != "" {
+		return *offer.SandboxID
+	}
+	if offer.Content == nil {
+		return ""
+	}
+	for _, purchase := range offer.Content.Purchase {
+		if purchase != nil && purchase.PurchasePayload != nil && purchase.PurchasePayload.SandboxID != nil {
+			return *purchase.PurchasePayload.SandboxID
+		}
+	}
+	return ""
+}
+
 func getFreeGames(url string, platform string) ([]FreeGameEntry, error) {
 	games, err := getGames(url)
-	if (err != nil) {
-			fmt.Fprintf(os.Stderr, "Failed to get games: %v\n", err)
-			return nil, err
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Failed to get games: %v\n", err)
+		return nil, err
 	}
 
-	if (games == nil) {
-			return nil, errors.New("nil PaginatedDiscoverModules")
+	if games == nil {
+		return nil, errors.New("nil PaginatedDiscoverModules")
 	}
 
-	
 	var freeGames = []FreeGameEntry{}
 	for _, game := range games.Data {
 		if !isFreeGameModule(game) {
 			continue
 		}
 
-		if (game.Offers == nil) {
+		if game.Offers == nil {
 			continue
 		}
 		for _, offer := range game.Offers {
@@ -96,6 +113,12 @@ func getFreeGames(url string, platform string) ([]FreeGameEntry, error) {
 			freeGame := FreeGameEntry{}
 			freeGame.EpicStoreLink = "https://store.epicgames.com/en-US/p/" + *slugId
 			freeGame.MappingSlug = *slugId
+			freeGame.ProductSlug = *slugId
+			freeGame.UrlSlug = *slugId
+			freeGame.SandboxId = getSandboxID(offer)
+			if offer.Content.CatalogItemID != nil {
+				freeGame.EpicId = *offer.Content.CatalogItemID
+			}
 			freeGame.Platform = platform
 			freeGame.GameTitle = *offer.Content.Title
 			now := time.Now()
@@ -111,15 +134,15 @@ func getFreeGames(url string, platform string) ([]FreeGameEntry, error) {
 
 func FreeMobileGames() (*FreeGames, error) {
 
-  var allFreeGames = []FreeGameEntry{}
+	var allFreeGames = []FreeGameEntry{}
 
 	androidGames, err := getFreeGames(PaginatedDiscoverModulesAndroidURL, "android")
-	if (err != nil) {
+	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error retrieving free android games: %v\n", err)
 		return nil, err
 	}
 	iosGames, err := getFreeGames(PaginatedDiscoverModulesIosURL, "ios")
-	if (err != nil) {
+	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error retrieving free ios games: %v\n", err)
 		return nil, err
 	}
