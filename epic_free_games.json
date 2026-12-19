@@ -15978,5 +15978,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame3-2026"
+  },
+  {
+    "epicId": "72467132b3e742c79481a79eaf6c9acc",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/1000xresist-fd0537",
+    "freeDate": "2026-12-19",
+    "gameTitle": "1000xRESIST",
+    "mappingSlug": "",
+    "metacriticScore": 86,
+    "metacriticUrl": "https://www.metacritic.com/game/1000xresist/",
+    "platform": "pc",
+    "productSlug": "1000xresist-fd0537",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame4-2026"
   }
 ]
