@@ -15995,5 +15995,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame4-2026"
+  },
+  {
+    "epicId": "81a75596086e4f83892d91474be74590",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/graveyard-keeper-fa5116",
+    "freeDate": "2026-12-20",
+    "gameTitle": "Graveyard Keeper",
+    "mappingSlug": "",
+    "metacriticScore": 69,
+    "metacriticUrl": "https://www.metacritic.com/game/graveyard-keeper/",
+    "platform": "pc",
+    "productSlug": "graveyard-keeper-fa5116",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame5-2026"
   }
 ]
