@@ -16046,5 +16046,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame7-2026"
+  },
+  {
+    "epicId": "86cc1add6fcb4338a3507126ecb8c12b",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/fortune-seller-218103",
+    "freeDate": "2026-12-23",
+    "gameTitle": "Fortune Seller",
+    "mappingSlug": "",
+    "metacriticScore": 0,
+    "metacriticUrl": "",
+    "platform": "pc",
+    "productSlug": "fortune-seller-218103",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame8-2026"
   }
 ]
