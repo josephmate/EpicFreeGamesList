@@ -16063,5 +16063,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame8-2026"
+  },
+  {
+    "epicId": "b515df1279a240a493e3841f3e6a0dc3",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/sea-of-stars-sunset-edition-c9cf97",
+    "freeDate": "2026-12-24",
+    "gameTitle": "Sea of Stars: Sunset Edition",
+    "mappingSlug": "",
+    "metacriticScore": 87,
+    "metacriticUrl": "https://www.metacritic.com/game/sea-of-stars/",
+    "platform": "pc",
+    "productSlug": "sea-of-stars-sunset-edition-c9cf97",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame9-2026"
   }
 ]
