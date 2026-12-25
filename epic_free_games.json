@@ -16080,5 +16080,39 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame9-2026"
+  },
+  {
+    "epicId": "8a7f8299987a4c3cae5add3a31337678",
+    "epicRating": 4.34,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/calico-android-83faf9",
+    "freeDate": "2026-12-25",
+    "gameTitle": "Calico",
+    "mappingSlug": "calico-android-83faf9",
+    "metacriticScore": 57,
+    "metacriticUrl": "https://www.metacritic.com/game/calico/",
+    "platform": "android",
+    "productSlug": "calico-android-83faf9",
+    "sandboxId": "92e8ff0ca9bb421c831dc0f6fc8ef54d",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "calico-android-83faf9"
+  },
+  {
+    "epicId": "bf310228a2054514b9ae6294028372e3",
+    "epicRating": 4.34,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/calico-ios-868e00",
+    "freeDate": "2026-12-25",
+    "gameTitle": "Calico",
+    "mappingSlug": "calico-ios-868e00",
+    "metacriticScore": 57,
+    "metacriticUrl": "https://www.metacritic.com/game/calico/",
+    "platform": "ios",
+    "productSlug": "calico-ios-868e00",
+    "sandboxId": "92e8ff0ca9bb421c831dc0f6fc8ef54d",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "calico-ios-868e00"
   }
 ]
