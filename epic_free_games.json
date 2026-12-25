@@ -16114,5 +16114,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "calico-ios-868e00"
+  },
+  {
+    "epicId": "b147a2be906141109b85a94b5a8d54e0",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/deathloop",
+    "freeDate": "2026-12-25",
+    "gameTitle": "DEATHLOOP",
+    "mappingSlug": "",
+    "metacriticScore": 88,
+    "metacriticUrl": "https://www.metacritic.com/game/deathloop/",
+    "platform": "pc",
+    "productSlug": "deathloop",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame10-2026"
   }
 ]
