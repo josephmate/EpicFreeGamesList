@@ -16131,5 +16131,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame10-2026"
+  },
+  {
+    "epicId": "a8e2ea044b3940f5ac72d4a6b287f3b4",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/unbeatable-e0ea49",
+    "freeDate": "2026-12-26",
+    "gameTitle": "UNBEATABLE",
+    "mappingSlug": "",
+    "metacriticScore": 71,
+    "metacriticUrl": "https://www.metacritic.com/game/unbeatable/",
+    "platform": "pc",
+    "productSlug": "unbeatable-e0ea49",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame11-2026"
   }
 ]
