@@ -16148,5 +16148,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame11-2026"
+  },
+  {
+    "epicId": "c44e9c5a41fd409baca8acb28887ecd8",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/monument-valley-3-e8f642",
+    "freeDate": "2026-12-27",
+    "gameTitle": "Monument Valley 3",
+    "mappingSlug": "",
+    "metacriticScore": 0,
+    "metacriticUrl": "",
+    "platform": "pc",
+    "productSlug": "monument-valley-3-e8f642",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame12-2026"
   }
 ]
