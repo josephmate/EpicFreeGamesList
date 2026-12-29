@@ -16165,5 +16165,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame12-2026"
+  },
+  {
+    "epicId": "a531d855e14041518358f2d1f743adde",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/alien-isolation",
+    "freeDate": "2026-12-28",
+    "gameTitle": "Alien: Isolation",
+    "mappingSlug": "",
+    "metacriticScore": 79,
+    "metacriticUrl": "https://www.metacritic.com/game/alien-isolation/",
+    "platform": "pc",
+    "productSlug": "alien-isolation",
+    "sandboxId": "d5241c76f178492ea1540fce45616757",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame13-2026"
   }
 ]
