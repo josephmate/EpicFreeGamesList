@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func CliHandlerFixRatings() {
@@ -27,43 +28,41 @@ func CliHandlerFixRatings() {
 		return
 	}
 
-	knownGames := map[string]struct {
-		sandboxID string
-		rating    float64
-		mapping   string
-	}{
-		"alien isolation":   {"df37f065c3f14eadbf011177396e2966", 4.62, "alien-isolation"},
-		"monument valley 3": {"a5a82a0ca371468cb35a9a47e4747082", 4.76, "monument-valley-3"},
-		"unbeatable":        {"3d959ae706fd45b5ba4d7d0de7cdae4f", 4.69, "unbeatable"},
-	}
-
 	for i := range entries {
 		entry := entries[i]
-		title, _ := entry["gameTitle"].(string)
-		titleKey := normalizeGameTitle(title)
-		if known, ok := knownGames[titleKey]; ok {
-			entry["epicRating"] = known.rating
-			entry["sandboxId"] = known.sandboxID
-			entry["mappingSlug"] = known.mapping
-			continue
-		}
 
 		currentRating, _ := entry["epicRating"].(float64)
 		if currentRating > 0 {
-			continue
+			searchKey, _ := entry["sandboxId"].(string)
+			if searchKey != "" && searchKey != "TODO" && searchKey != "d5241c76f178492ea1540fce45616757" {
+				continue
+			}
 		}
 
 		searchKey, _ := entry["sandboxId"].(string)
 		if searchKey == "" || searchKey == "TODO" || searchKey == "d5241c76f178492ea1540fce45616757" {
-			search, err := SearchGameEntries(title)
-			if err == nil && search.SandboxId != "TODO" && search.SandboxId != "" {
-				entry["sandboxId"] = search.SandboxId
-				searchKey = search.SandboxId
-				if entry["mappingSlug"] == "" {
-					entry["mappingSlug"] = search.MappingSlug
+			mappingSlug, _ := entry["mappingSlug"].(string)
+			if mappingSlug == "" {
+				mappingSlug, _ = entry["productSlug"].(string)
+			}
+			if mappingSlug == "" {
+				storeLink, _ := entry["epicStoreLink"].(string)
+				if marker := "/p/"; strings.Contains(storeLink, marker) {
+					mappingSlug = storeLink[strings.Index(storeLink, marker)+len(marker):]
+					mappingSlug = strings.Trim(mappingSlug, "/")
 				}
-				if entry["productSlug"] == "" {
-					entry["productSlug"] = search.ProductSlug
+			}
+			if mappingSlug != "" && mappingSlug != "[]" {
+				mapping, err := GetMappingByPageSlug(mappingSlug)
+				if err == nil {
+					resolved := mapping.Data.StorePageMapping.Mapping.SandboxId
+					if resolved != "" {
+						entry["sandboxId"] = resolved
+						searchKey = resolved
+						if entry["mappingSlug"] == "" {
+							entry["mappingSlug"] = mapping.Data.StorePageMapping.Mapping.PageSlug
+						}
+					}
 				}
 			}
 		}
