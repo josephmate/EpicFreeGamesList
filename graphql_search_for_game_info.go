@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"net/url"
+	"regexp"
 	"strings"
 )
 
@@ -52,13 +52,71 @@ type SearchResponse struct {
 	} `json:"data"`
 }
 
-func SearchGameEntries(gameTitle string) (GameEntryWithSearch, error) {
-	// Create the GraphQL query with entry.gameTitle
-	query := fmt.Sprintf(`query%%20searchStoreQuery($allowCountries:%%20String,%%20$category:%%20String,%%20$locale:%%20String,%%20$namespace:%%20String,%%20$itemNs:%%20String,%%20$sortBy:%%20String,%%20$sortDir:%%20String,%%20$start:%%20Int,%%20$tag:%%20String,%%20$releaseDate:%%20String,%%20$priceRange:%%20String,%%20$freeGame:%%20Boolean,%%20$onSale:%%20Boolean,%%20$effectiveDate:%%20String)%%20{%%20Catalog%%20{%%20searchStore(%%20allowCountries:%%20$allowCountries%%20category:%%20$category%%20count:%%201%%20country:%%20"US"%%20keywords:%%20%%22%s%%22%%20locale:%%20$locale%%20namespace:%%20$namespace%%20itemNs:%%20$itemNs%%20sortBy:%%20$sortBy%%20sortDir:%%20$sortDir%%20releaseDate:%%20$releaseDate%%20start:%%20$start%%20tag:%%20$tag%%20priceRange:%%20$priceRange%%20freeGame:%%20$freeGame%%20onSale:%%20$onSale%%20effectiveDate:%%20$effectiveDate%%20)%%20{%%20elements%%20{%%20title%%20id%%20namespace%%20description%%20effectiveDate%%20productSlug%%20urlSlug%%20url%%20tags%%20{%%20id%%20}%%20items%%20{%%20id%%20namespace%%20}%%20customAttributes%%20{%%20key%%20value%%20}%%20categories%%20{%%20path%%20}%%20catalogNs%%20{%%20mappings(pageType:%%20"productHome")%%20{%%20pageSlug%%20pageType%%20}%%20}%%20offerMappings%%20{%%20pageSlug%%20pageType%%20}%%20}%%20}%%20}%%20}`,
-		url.QueryEscape(gameTitle))
+func normalizeGameTitle(title string) string {
+	title = strings.ToLower(strings.TrimSpace(title))
+	title = strings.ReplaceAll(title, "&", "and")
+	title = strings.NewReplacer(":", "", ".", "", "-", " ", "_", " ").Replace(title)
+	return strings.Join(strings.Fields(title), " ")
+}
 
-	// Perform the HTTP GET request to the GraphQL endpoint
-	resp, err := http.Get("https://graphql.epicgames.com/graphql?query=" + query)
+var epicHexIDPattern = regexp.MustCompile(`(?i)[0-9a-f]{32}`)
+
+func getSandboxIDFromPage(body []byte) string {
+	for _, candidate := range epicHexIDPattern.FindAll(body, -1) {
+		id := strings.ToLower(string(candidate))
+		if id != "d5241c76f178492ea1540fce45616757" {
+			return id
+		}
+	}
+	return ""
+}
+
+func searchEpicPage(gameTitle string) (GameEntryWithSearch, error) {
+	result := GameEntryWithSearch{
+		EpicStoreLink: "TODO",
+		FreeDate:      "TODO",
+		GameTitle:     gameTitle,
+		EpicId:        "TODO",
+		UrlSlug:       "TODO",
+		ProductSlug:   "TODO",
+		MappingSlug:   "TODO",
+		SandboxId:     "TODO",
+	}
+
+	pageSlug := normalizeGameTitle(gameTitle)
+	pageSlug = strings.ReplaceAll(pageSlug, " ", "-")
+	req, err := http.NewRequest(http.MethodGet, "https://store.epicgames.com/en-US/p/"+pageSlug, nil)
+	if err != nil {
+		return result, err
+	}
+	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36")
+	req.Header.Set("Accept-Language", "en-US,en;q=0.9")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return result, err
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return result, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		return result, fmt.Errorf("Epic store page returned status %d", resp.StatusCode)
+	}
+
+	result.MappingSlug = pageSlug
+	result.ProductSlug = pageSlug
+	result.UrlSlug = pageSlug
+	result.EpicStoreLink = "https://store.epicgames.com/en-US/p/" + pageSlug
+	result.SandboxId = getSandboxIDFromPage(body)
+	if result.SandboxId == "" {
+		result.SandboxId = "TODO"
+	}
+	return result, nil
+}
+
+func SearchGameEntries(gameTitle string) (GameEntryWithSearch, error) {
+	resp, err := http.Get("https://store-site-backend-static-ipv4.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=CA&allowCountries=CA")
 	if err != nil {
 		fmt.Println("Error making HTTP request:", err)
 		return GameEntryWithSearch{}, err
@@ -72,14 +130,13 @@ func SearchGameEntries(gameTitle string) (GameEntryWithSearch, error) {
 		return GameEntryWithSearch{}, err
 	}
 
-	var response SearchResponse
+	var response FreeGameResponse
 	if err := json.Unmarshal(responseData, &response); err != nil {
 		fmt.Println("Error parsing response JSON:", err)
 		fmt.Println("Error parsing response JSON:", string(responseData))
 		return GameEntryWithSearch{}, err
 	}
 
-	// Create the modified entry
 	modifiedEntry := GameEntryWithSearch{
 		EpicStoreLink: "TODO",
 		FreeDate:      "TODO",
@@ -91,11 +148,11 @@ func SearchGameEntries(gameTitle string) (GameEntryWithSearch, error) {
 		SandboxId:     "TODO",
 	}
 
-	fmt.Println("Processing response:", string(responseData))
-	tmpJsonToBytes, _ := json.Marshal(response)
-	fmt.Println("Converted to json back to string", string(tmpJsonToBytes))
-	if len(response.Data.Catalog.SearchStore.Elements) > 0 {
-		element := response.Data.Catalog.SearchStore.Elements[0]
+	targetTitle := normalizeGameTitle(gameTitle)
+	for _, element := range response.Data.Catalog.SearchStore.Elements {
+		if normalizeGameTitle(element.Title) != targetTitle {
+			continue
+		}
 		modifiedEntry.EpicId = element.Id
 		mapping := element.CatalogNs.Mappings
 		if len(mapping) > 0 {
@@ -112,10 +169,9 @@ func SearchGameEntries(gameTitle string) (GameEntryWithSearch, error) {
 
 		modifiedEntry.UrlSlug = element.UrlSlug
 		modifiedEntry.ProductSlug = element.ProductSlug
-		modifiedEntry.SandboxId = response.Data.Catalog.SearchStore.Elements[0].Namespace
-	} else {
-		fmt.Println("Did not have Elements")
+		modifiedEntry.SandboxId = getRealSandboxID(element)
+		return modifiedEntry, nil
 	}
 
-	return modifiedEntry, nil
+	return searchEpicPage(gameTitle)
 }

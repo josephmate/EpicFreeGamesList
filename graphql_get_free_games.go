@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"regexp"
 	"strings"
 )
 
@@ -17,7 +18,7 @@ type FreeGameEntry struct {
 	ProductSlug   string `json:"productSlug"`
 	SandboxId     string `json:"sandboxId"`
 	UrlSlug       string `json:"urlSlug"`
-	Platform       string `json:"platform"`
+	Platform      string `json:"platform"`
 }
 
 type FreeGames struct {
@@ -58,8 +59,12 @@ type GameEntry struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"seller"`
-	Title   string `json:"title"`
-	UrlSlug string `json:"urlSlug"`
+	Title     string `json:"title"`
+	UrlSlug   string `json:"urlSlug"`
+	KeyImages []struct {
+		Type string `json:"type"`
+		URL  string `json:"url"`
+	} `json:"keyImages"`
 }
 
 type FreeGameResponse struct {
@@ -116,6 +121,19 @@ func anyFree(promotionalOffers []PromotionalOffer) *string {
 
 }
 
+var sandboxIDPattern = regexp.MustCompile(`(?i)\b[0-9a-f]{32}\b`)
+
+func getRealSandboxID(element GameEntry) string {
+	for _, image := range element.KeyImages {
+		for _, candidate := range sandboxIDPattern.FindAllString(image.URL, -1) {
+			if !strings.EqualFold(candidate, element.Namespace) {
+				return strings.ToLower(candidate)
+			}
+		}
+	}
+	return element.Namespace
+}
+
 func GetFreeGames() (FreeGames, error) {
 
 	// Perform the HTTP GET request to the GraphQL endpoint
@@ -162,7 +180,7 @@ func GetFreeGames() (FreeGames, error) {
 
 			modifiedEntry.UrlSlug = element.UrlSlug
 			modifiedEntry.ProductSlug = element.ProductSlug
-			modifiedEntry.SandboxId = element.Namespace
+			modifiedEntry.SandboxId = getRealSandboxID(element)
 			modifiedEntry.GameTitle = element.Title
 
 			thisWeekFree := anyFree(element.Promotions.PromotionalOffers)
