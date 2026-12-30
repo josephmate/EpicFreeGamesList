@@ -16182,5 +16182,22 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame13-2026"
+  },
+  {
+    "epicId": "6530149f2d574e2a923fe059027e1473",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/the-survivalists-a43bfc",
+    "freeDate": "2026-12-29",
+    "gameTitle": "The Survivalists",
+    "mappingSlug": "",
+    "metacriticScore": 76,
+    "metacriticUrl": "https://www.metacritic.com/game/the-survivalists/",
+    "platform": "pc",
+    "productSlug": "the-survivalists-a43bfc",
+    "sandboxId": "461d258b51204df48ff688cd5a1dcf76",
+    "steamDBRating": 72.76,
+    "steamDBUrl": "https://steamdb.info/app/897450/",
+    "steamUrl": "https://store.steampowered.com/app/897450/",
+    "urlSlug": "holidaysale-mysterygame14-2026"
   }
 ]
