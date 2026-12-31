@@ -16199,5 +16199,22 @@
     "steamDBUrl": "https://steamdb.info/app/897450/",
     "steamUrl": "https://store.steampowered.com/app/897450/",
     "urlSlug": "holidaysale-mysterygame14-2026"
+  },
+  {
+    "epicId": "59e442a7230d4f5ea04d51c79d4eda1e",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/another-crabs-treasure-643c46",
+    "freeDate": "2026-12-30",
+    "gameTitle": "Another Crab's Treasure",
+    "mappingSlug": "",
+    "metacriticScore": 78,
+    "metacriticUrl": "https://www.metacritic.com/game/another-crabs-treasure/",
+    "platform": "pc",
+    "productSlug": "another-crabs-treasure-643c46",
+    "sandboxId": "5511fb078e7a4e948cb979268b3628e3",
+    "steamDBRating": 91.24,
+    "steamDBUrl": "https://steamdb.info/app/1887840/",
+    "steamUrl": "https://store.steampowered.com/app/1887840/",
+    "urlSlug": "holidaysale-mysterygame15-2026"
   }
 ]
