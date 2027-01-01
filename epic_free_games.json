@@ -16216,5 +16216,22 @@
     "steamDBUrl": "https://steamdb.info/app/1887840/",
     "steamUrl": "https://store.steampowered.com/app/1887840/",
     "urlSlug": "holidaysale-mysterygame15-2026"
+  },
+  {
+    "epicId": "bc46e442de0b4d2aaf317a947e1c0ce1",
+    "epicRating": 0,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/payday-3",
+    "freeDate": "2026-12-31",
+    "gameTitle": "PAYDAY 3",
+    "mappingSlug": "",
+    "metacriticScore": 66,
+    "metacriticUrl": "https://www.metacritic.com/game/payday-3/",
+    "platform": "pc",
+    "productSlug": "payday-3",
+    "sandboxId": "9e95cc2275034ed6b2e3786f8d50110e",
+    "steamDBRating": 0,
+    "steamDBUrl": "",
+    "steamUrl": "",
+    "urlSlug": "holidaysale-mysterygame16-2026"
   }
 ]
