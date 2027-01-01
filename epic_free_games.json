@@ -16233,5 +16233,39 @@
     "steamDBUrl": "",
     "steamUrl": "",
     "urlSlug": "holidaysale-mysterygame16-2026"
+  },
+  {
+    "epicId": "378c9e60e97942fd8ce0bb0abff1e49c",
+    "epicRating": 3.73,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/mark-of-the-deep-android-ddf622",
+    "freeDate": "2027-01-01",
+    "gameTitle": "Mark of the Deep",
+    "mappingSlug": "mark-of-the-deep-android-ddf622",
+    "metacriticScore": 81,
+    "metacriticUrl": "https://www.metacritic.com/game/mark-of-the-deep/",
+    "platform": "android",
+    "productSlug": "mark-of-the-deep-android-ddf622",
+    "sandboxId": "3d6441ab9d4246208bc97d7babf664b5",
+    "steamDBRating": 66.98,
+    "steamDBUrl": "https://steamdb.info/app/1933370/",
+    "steamUrl": "https://store.steampowered.com/app/1933370/",
+    "urlSlug": "mark-of-the-deep-android-ddf622"
+  },
+  {
+    "epicId": "45e195d3f5bb4efa9adebce9efa95816",
+    "epicRating": 3.73,
+    "epicStoreLink": "https://store.epicgames.com/en-US/p/mark-of-the-deep-ios-71e9d1",
+    "freeDate": "2027-01-01",
+    "gameTitle": "Mark of the Deep",
+    "mappingSlug": "mark-of-the-deep-ios-71e9d1",
+    "metacriticScore": 81,
+    "metacriticUrl": "https://www.metacritic.com/game/mark-of-the-deep/",
+    "platform": "ios",
+    "productSlug": "mark-of-the-deep-ios-71e9d1",
+    "sandboxId": "3d6441ab9d4246208bc97d7babf664b5",
+    "steamDBRating": 66.98,
+    "steamDBUrl": "https://steamdb.info/app/1933370/",
+    "steamUrl": "https://store.steampowered.com/app/1933370/",
+    "urlSlug": "mark-of-the-deep-ios-71e9d1"
   }
 ]
